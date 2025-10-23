@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Trị Gia Phả</title>
+    <link rel="stylesheet" href="../public/css/style.css">
+    <link rel="stylesheet" href="httpshttps://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<body class="page-list">
+
+    <header class="main-header">
+        <div class="logo">
+            <a href="/">NHÀ HỌ LÊ</a>
+        </div>
+        <nav class="main-nav">
+            <a href="index.html">Phả Đồ</a>
+            <a href="members.html">Danh Sách</a>
+            <a href="admin.html" class="active">Quản Trị</a>
+        </nav>
+    </header>
+
+    <main class="main-container">
+        <h1>Quản Trị Gia Phả</h1>
+
+        <div class="tab-container">
+            <div class="tab-nav">
+                <button class="tab-link active" onclick="openTab(event, 'tab-permissions')">Quản lý Quyền</button>
+                
+            </div>
+
+            <div id="tab-permissions" class="tab-content active">
+                <h2>Danh sách Quản trị viên</h2>
+                <button class="btn btn-primary" style="margin-bottom: 20px;">
+                    <i class="fas fa-plus"></i> Thêm Quản trị viên
+                </button>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Email / Tên</th>
+                                <th>Vai trò</th>
+                                <th>Phạm vi</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>admin@example.com</td>
+                                <td>Quản trị Toàn bộ</td>
+                                <td>Tất cả gia phả</td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn-icon" title="Phân quyền"><i
+                                                class="fas fa-user-shield"></i></button>
+                                        <button class="btn-icon danger" title="Xóa"><i
+                                                class="fas fa-trash"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>user1@example.com</td>
+                                <td>Quản trị viên</td>
+                                <td>Chỉ quản trị "Lê Thành Công"</td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn-icon" title="Phân quyền"><i
+                                                class="fas fa-user-shield"></i></button>
+                                        <button class="btn-icon danger" title="Xóa"><i
+                                                class="fas fa-trash"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="tab-logs" class="tab-content">
+                <h2>Nhật ký Hoạt động</h2>
+                <p>Theo dõi các thay đổi quan trọng để đảm bảo an toàn và minh bạch.</p>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Thời gian</th>
+                                <th>Quản trị viên</th>
+                                <th>Hành động</th>
+                                <th>Chi tiết</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>23/10/2025 21:30:05</td>
+                                <td>admin@example.com</td>
+                                <td>Thêm thành viên</td>
+                                <td>Đã thêm "Lê Văn An" làm con của "Lê Thành Công"</td>
+                            </tr>
+                            <tr>
+                                <td>23/10/2025 21:28:10</td>
+                                <td>user1@example.com</td>
+                                <td>Chỉnh sửa</td>
+                                <td>Cập nhật ngày mất cho "Phạm Văn Quý"</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // JS đơn giản để điều khiển Tab
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+                tabcontent[i].classList.remove("active");
+            }
+            tablinks = document.getElementsByClassName("tab-link");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active");
+            }
+            document.getElementById(tabName).style.display = "block";
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+        // Mở tab đầu tiên
+        document.addEventListener("DOMContentLoaded", function () {
+            document.querySelector(".tab-link").click();
+        });
+    </script>
+</body>
+
+</html>
